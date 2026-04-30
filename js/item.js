@@ -15,11 +15,17 @@ async function carregarItem() {
         const response = await fetch(`https://dummyjson.com/products/${id}`);
         const produto = await response.json();
 
+        // Formatação de Moeda
+        const precoFormatado = produto.price.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+
         // prencher os dados do produto na página
         document.querySelector('.card-img-top').src = produto.thumbnail;
         document.querySelector(".display-5").textContent = produto.title;
         document.querySelector('.lead').textContent = produto.description;
-        document.querySelector('.fs-5').innerText = `$${produto.price}`;
+        document.querySelector('.fs-5').innerText = precoFormatado;
 document.querySelector(".small").innerText = `SKU: ${produto.id}`; 
 
     }
